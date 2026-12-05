@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 24.0.3, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 800 800" style="enable-background:new 0 0 800 800;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#0089CD;}
+	.st1{fill:#E6E7E8;}
+	.st2{fill:#DA2128;}
+</style>
+<g>
+	<path class="st0" d="M250.13,302.95c0,3.31-2.69,6-6,6H127.21c-3.31,0-6-2.69-6-6V224.7c0-3.31,2.69-6,6-6h116.92
+		c3.31,0,6,2.69,6,6V302.95z"/>
+	<path class="st1" d="M250.13,224.7c0-1.53-0.58-2.93-1.52-3.99l-127.39,73.6v8.64c0,2.53,1.56,4.69,3.77,5.57l125.14-72.3V224.7z"
+		/>
+	<rect x="174.79" y="218.7" class="st1" width="21.75" height="90.26"/>
+	<rect x="121.21" y="252.95" class="st1" width="128.92" height="21.76"/>
+	<path class="st1" d="M250.13,303.01v-10.18l-126.34-72.99c-1.56,1.08-2.58,2.88-2.58,4.93v9.97l126.5,73.08
+		C249.17,306.72,250.13,304.98,250.13,303.01z"/>
+	<polygon class="st2" points="214.04,274.91 205.05,274.91 204.04,274.91 250.13,301.9 250.13,295.76 	"/>
+	<polygon class="st2" points="121.21,226.19 121.21,232.4 157.13,253.15 167.86,253.15 	"/>
+	<path class="st2" d="M250.13,229.06v-4.35c0-0.59-0.09-1.17-0.25-1.71l-51.84,29.95h10.74L250.13,229.06z"/>
+	<path class="st2" d="M122.54,306.92l52.4-30.34H164.2l-42.96,24.96v1.65C121.24,304.6,121.73,305.9,122.54,306.92z"/>
+	<rect x="177.63" y="218.7" class="st2" width="16.07" height="90.26"/>
+	<rect x="121.21" y="255.79" class="st2" width="128.92" height="16.09"/>
+</g>
+</svg>

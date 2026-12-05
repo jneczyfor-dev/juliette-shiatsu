@@ -1,0 +1,97 @@
+@font-face {
+ font-family: "LC";
+ src: url("../fonts/Luis_Candara.ttf");
+ font-display: swap;
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+h2, h1 {
+  font-family: "LC", arial;
+  font-size: 40px;
+  font-weight:bold;
+}
+
+.LC{
+  font-family: "LC", arial;
+  font-size: 30px;
+  font-weight:bold;
+}
+
+h4 {
+  color: #877878;
+}
+
+.carousel-caption {
+  bottom: 100px;
+}
+
+.etiquette{
+  background-color: white;
+  padding:29px;
+}
+
+.container-nav{
+  text-align: center!important;
+}
+
+.flag-toggler {
+  width: 28px;
+  margin: 0 15px 0 5px;
+  line-height: 36px;
+  display: none;
+}
+
+.flag {
+  width: 28px;
+  margin: 0 15px 0 5px;
+  line-height: 36px;
+  display: block;
+}
+
+.flag>img {
+  width: 28px;
+}
+
+.i-margin{
+    margin:15px 0px 35px 0px;
+}
+
+@media (max-width: 991px){
+  .etiquette{
+    margin:15px;
+  }
+
+  .container-nav{
+    padding: 0px 15px 0px 15px;
+  }
+
+  .i-margin{
+    margin: 60px;
+  }
+
+  .container-nav {
+    padding: 0px 15px 30px 15px;
+  }
+
+  .flag-toggler {
+    display: block;
+  }
+  
+  .flag {
+    display: none;
+  }
+
+}
+
+@media (min-width: 992px) {
+
+  .container, .container-lg, .container-md, .container-sm {
+    max-width: 967px!important;
+  }
+
+}
+

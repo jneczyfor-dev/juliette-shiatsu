@@ -1,0 +1,107 @@
+# ---------------------------------------------------------
+
+# 1. HTTP -> HTTPS et sans www -> www (redirection permanente, chemin conservé)
+
+# ---------------------------------------------------------
+
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^(.\*)$ https://www.juliette-shiatsu.fr/$1 [R=301,L]
+
+# ---------------------------------------------------------
+
+# 2. Anciennes URLs .php et .html -> URL propre
+
+# (/seance.php -> /seance ; /seance.html -> /seance)
+
+# ---------------------------------------------------------
+
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.(php|html)[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# ---------------------------------------------------------
+
+# 3. URL sans extension -> fichier .html (uniquement s'il existe)
+
+# Ex : /seance sert seance.html, /english/shiatsu sert english/shiatsu.html
+
+# ---------------------------------------------------------
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# ---------------------------------------------------------
+
+# Compression des textes
+
+# ---------------------------------------------------------
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE text/shtml
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE application/xhtml+xml
+  AddOutputFilterByType DEFLATE application/rss+xml
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ---------------------------------------------------------
+
+# Contrôle de la mise en cache
+
+# ---------------------------------------------------------
+
+<IfModule mod_headers.c>
+  # Images et polices : 1 an
+  <FilesMatch "\.(ico|jpeg|jpg|png|gif|svg|webp|swf|gz|ttf|woff|woff2)$">
+    Header set Cache-Control "max-age=31536000, public"
+  </FilesMatch>
+
+# CSS et JS : 1 semaine (modifiables sans attendre 1 an)
+
+<FilesMatch "\.(css|js)$">
+Header set Cache-Control "max-age=604800, public"
+</FilesMatch>
+
+# HTML (pages, layouts/head, navbar, footer) : 2 heures
+
+<FilesMatch "\.(html|htm)$">
+Header set Cache-Control "max-age=7200, public"
+</FilesMatch>
+
+# Pas de cache pour les scripts dynamiques
+
+<FilesMatch "\.(pl|php|cgi|spl|scgi|fcgi)$">
+Header unset Cache-Control
+</FilesMatch>
+
+# Supprimer les ETags
+
+Header unset ETag
+</IfModule>
+FileETag none
+
+# ---------------------------------------------------------
+
+# Protection
+
+# ---------------------------------------------------------
+
+# Protège l'accès au fichier .htaccess
+
+<Files .htaccess>
+order allow,deny
+deny from all
+</Files>
+
+# Interdit le listing des répertoires
+
+Options -Indexes
