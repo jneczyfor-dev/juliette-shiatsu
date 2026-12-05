@@ -7,7 +7,7 @@
   };
   setTimeout(reveal, 3000); // sécurité si un fichier est lent ou absent
 
-  fetch("../layouts/head.html")
+  fetch("layouts/head.html")
     .then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.text();
